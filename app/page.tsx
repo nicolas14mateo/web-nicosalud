@@ -4,9 +4,19 @@ import {home} from './data'
 import Contact from './contact'
 
 export const dynamic='force-dynamic'
-export async function generateMetadata(){
+export async function generateMetadata():Promise<import('next').Metadata>{
  const c=await home()
- return {title:c.seo,description:c.description}
+ const url='https://www.nicosalud.cl/'
+ const title=c.seo==='Compara planes de Isapre en Chile | Nico Salud'?'Cotiza y compara planes de Isapre en Chile | Nico Salud':c.seo
+ const description='Compara precios, coberturas y copagos en tus clínicas preferidas. Solicita una cotización de Isapre con Nicolás para ti y tu familia en Chile.'
+ const socialTitle='¿Qué plan de Isapre te conviene? | Nico Salud'
+ const socialDescription='Revisa con Nicolás cuánto pagarías al mes y al atenderte en tus clínicas favoritas. Cotiza opciones para ti y tu familia.'
+ const image={url:url+'nico-salud-og.png',width:1200,height:630,alt:'Nico Salud. Cotiza y compara planes de Isapre en Chile con Nicolás.'}
+ return {
+  title,description,alternates:{canonical:url},robots:{index:true,follow:true,googleBot:{'max-image-preview':'large'}},
+  openGraph:{type:'website',locale:'es_CL',siteName:'Nico Salud',url,title:socialTitle,description:socialDescription,images:[image]},
+  twitter:{card:'summary_large_image',title:socialTitle,description:socialDescription,images:[image]}
+ }
 }
 const logos:Record<string,string>={'Colmena':'colmena.png','Banmédica':'ban.png','Vida Tres':'vida.png','Cruz Blanca':'cruz.svg','Nueva Masvida':'mas.png','Consalud':'consalud.png','Esencial':'esencial.png'}
 const benefits=[
