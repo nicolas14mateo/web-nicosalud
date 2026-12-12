@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-const origin='http://localhost:3100'
+const origin=process.env.BASE_URL||'http://localhost:3100'
 test('portada y contacto',async()=>{
  const response=await fetch(origin)
  assert.equal(response.status,200)
