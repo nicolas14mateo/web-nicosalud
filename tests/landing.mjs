@@ -19,6 +19,7 @@ try{
   await form.locator('button').click()
   await form.getByText(/Recibimos tu solicitud/).waitFor({timeout:3000})
  }
+ assert(await page.locator('.advisor img').evaluate(i=>i.naturalWidth===1167&&i.naturalHeight===1348&&Math.abs(i.width/i.height-1167/1348)<0.01))
  console.log(width,await page.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images,i=>i.naturalWidth)]))
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images.length===16 && Array.from(document.images).every(i=>i.naturalWidth)))
  assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.target==='_blank'&&a.relList.contains('noopener'))))

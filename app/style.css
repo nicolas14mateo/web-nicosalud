@@ -48,3 +48,5 @@ footer{padding:38px 0 78px;border-top:1px solid #dae6e5;font-size:15px}footer a{
  .track .logos>*{width:118px;margin:0 8px}
  .track .logos[aria-hidden=true],.pause{display:none}
 }
+.advisor{justify-content:center;gap:8%}.advisor img{width:min(40%,380px);height:auto}.advisor article{max-width:540px}
+@media(max-width:760px){.advisor{gap:24px}.advisor img{width:min(90%,330px);margin:auto}}
