@@ -1,30 +1,46 @@
 'use client'
 import {affiliation,dependents,income} from './profile'
-import Script from 'next/script'
 import {useState,useRef,useEffect} from 'react'
 type WidgetAPI={
  render:(el:HTMLElement,options:Record<string,unknown>)=>string
  remove:(id:string)=>void
 }
+let loading:Promise<WidgetAPI>|undefined
+function loadTurnstile(){
+ return loading??=new Promise<WidgetAPI>((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  script.async=true
+  script.onload=()=>{
+   const api=(window as Window & {turnstile?:WidgetAPI}).turnstile
+   if(api)resolve(api)
+   else reject()
+  }
+  script.onerror=()=>reject()
+  document.head.appendChild(script)
+ })
+}
 function Challenge({siteKey}:{siteKey:string}){
  const host=useRef<HTMLDivElement>(null)
- const [ready,setReady]=useState(false)
- const [failed,setFailed]=useState(false)
+ const [state,setState]=useState('Cargando…')
  useEffect(()=>{
-  if(!ready||!host.current)return
-  const api=(window as Window & {turnstile?:WidgetAPI}).turnstile
-  if(!api){setFailed(true);return}
+  let active=true
+  let cleanup:()=>void
+  loadTurnstile().then(api=>{
+  if(!active||!host.current)return
+  setState("Verificación pendiente")
   const id=api.render(host.current,{
-   sitekey:siteKey,action:'cotizacion',size:'compact',language:'es',
-   callback:()=>setFailed(false),'error-callback':()=>setFailed(true),
+   sitekey:siteKey,action:'cotizacion',appearance:'always',size:'compact',language:'es',
+   callback:()=>setState('Verificación completada'),'expired-callback':()=>setState('Renovando verificación…'),'error-callback':()=>setState('Error'),
    'refresh-expired':'auto'
   })
-  return ()=>api.remove(id)
- },[ready,siteKey])
+  cleanup=()=>api.remove(id)
+  }).catch(()=>{if(active)setState('Error')})
+  return ()=>{active=false;cleanup?.()}
+ },[siteKey])
  return <>
-  <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={()=>setReady(true)} onError={()=>setFailed(true)}/>
-  <div ref={host}/>
-  {failed&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}
+  <div className="security"><span aria-live="polite">Cloudflare Turnstile · {state}</span><div ref={host}/></div>
+  {state==="Error"&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}
  </>
 }
 export default function Contact({cta,siteKey}:{cta:string,siteKey?:string}){
@@ -61,8 +77,6 @@ export default function Contact({cta,siteKey}:{cta:string,siteKey?:string}){
  </div>
  <label>Renta imponible mensual aproximada
  <select name="income" required><option value="">Selecciona tu rango de renta</option>{income.map(v=><option key={v}>{v}</option>)}</select></label>
- <button className="button">Continuar mi cotización →</button>
- <span className="hint">Cotizar no te obliga a contratar.</span>
  </fieldset>
  <fieldset disabled={!second} hidden={!second}>
  <label>Nombre<input name="person" autoComplete="name" minLength={2} maxLength={80} required/></label>
@@ -70,8 +84,11 @@ export default function Contact({cta,siteKey}:{cta:string,siteKey?:string}){
  <label>Correo opcional<input name="mail" type="email" autoComplete="email" maxLength={150}/></label>
  <input name="website" hidden autoComplete="off"/>
  <label><input type="checkbox" name="agreed" required/> Autorizo a Nicolás a usar mi perfil, rango de renta y datos de contacto para orientarme y contactarme sobre esta cotización. <a target="_blank" rel="noopener" href="/privacidad">Privacidad</a></label>
- {second&&siteKey&&<Challenge key={attempt} siteKey={siteKey}/>}
+ </fieldset>
+ {siteKey&&<Challenge key={attempt} siteKey={siteKey}/>}
+ {!second?<><button className="button">Continuar mi cotización →</button>
+ <span className="hint">Cotizar no te obliga a contratar.</span></>:<>
  <button className="button" disabled={status==='Enviando…'}>{cta}</button>
  <button type="button" className="back" disabled={status==='Enviando…'} onClick={()=>{showContact(false);set('')}}>← Editar perfil</button>
- </fieldset><output aria-live="polite">{status}</output></form>
+ </>}<output aria-live="polite">{status}</output></form>
 }

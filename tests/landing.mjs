@@ -24,6 +24,7 @@ try{
  await page.evaluate(()=>Promise.all(Array.from(document.images,i=>i.decode())))
  await page.route('**/api/contacto',route=>route.fulfill({status:204}))
  for(const form of await page.locator('form').all()){
+  if(process.env.MOCK_TURNSTILE)await form.getByText('Verificación completada',{exact:false}).waitFor({timeout:5000})
   await form.locator('[name=affiliation]').selectOption('Fonasa')
   await form.locator('[name=age]').fill('29')
   await form.locator('[name=dependents]').selectOption('2 cargas')
@@ -58,6 +59,7 @@ try{
  assert(await page.locator('details p').first().isVisible())
  for(const slug of ['terminos','privacidad','cookies']){
  assert.equal((await page.goto(base+'/'+slug)).status(),200)
+ assert.equal(await page.locator('a[href="/"]').getAttribute('target'),null)
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  }
  await page.close()
