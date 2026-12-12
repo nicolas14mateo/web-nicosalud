@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+const origin='http://localhost:3100'
+test('portada y contacto',async()=>{
+ const response=await fetch(origin)
+ assert.equal(response.status,200)
+ const html=await response.text()
+ assert.match(html,/id="cotizar"/)
+ assert.match(html,/name="agreed"/)
+ assert.match(html,/wa.me\//)
+})
+test('panel privado',async()=>{
+ const html=await (await fetch(origin+'/admin')).text()
+ assert.match(html,/Ingresar/)
+ assert.doesNotMatch(html,/Notas comerciales/)
+})
+for(const [label,changes] of [['sin consentimiento',{agreed:''}],['teléfono inválido',{mobile:'1'}],['trampa antispam',{website:'spam'}]]){
+ test(label,async()=>{
+ const response=await fetch(origin+'/api/contacto',{method:'POST',headers:{origin},body:new URLSearchParams({person:'Prueba',mobile:'56900000000',mail:'',website:'',agreed:'on',...changes})})
+ assert.equal(response.status,422)
+ })
+}
+test('rechaza origen ajeno',async()=>{
+ const response=await fetch(origin+'/api/contacto',{method:'POST',headers:{origin:'https://example.org'},body:new URLSearchParams()})
+ assert.equal(response.status,403)
+})
