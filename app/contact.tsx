@@ -22,22 +22,31 @@ function loadTurnstile(){
 }
 function Challenge({siteKey}:{siteKey:string}){
  const host=useRef<HTMLDivElement>(null)
+ const [size,setSize]=useState<'compact'|'flexible'>()
+ useEffect(()=>{
+  const observer=new ResizeObserver(([entry])=>{
+   setSize(entry.contentRect.width>=300?'flexible':'compact')
+  })
+  if(host.current)observer.observe(host.current)
+  return ()=>observer.disconnect()
+ },[])
  const [state,setState]=useState('Cargando…')
  useEffect(()=>{
+  if(!size)return
   let active=true
   let cleanup:()=>void
   loadTurnstile().then(api=>{
   if(!active||!host.current)return
   setState("Verificación pendiente")
   const id=api.render(host.current,{
-   sitekey:siteKey,action:'cotizacion',appearance:'always',size:'compact',language:'es',
+   sitekey:siteKey,action:'cotizacion',appearance:'always',size,language:'es',
    callback:()=>setState('Verificación completada'),'expired-callback':()=>setState('Renovando verificación…'),'error-callback':()=>setState('Error'),
    'refresh-expired':'auto'
   })
   cleanup=()=>api.remove(id)
   }).catch(()=>{if(active)setState('Error')})
   return ()=>{active=false;cleanup?.()}
- },[siteKey])
+ },[siteKey,size])
  return <>
   <div className="security"><span aria-live="polite">Cloudflare Turnstile · {state}</span><div ref={host}/></div>
   {state==="Error"&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}

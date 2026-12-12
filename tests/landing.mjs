@@ -10,6 +10,7 @@ try{
    contentType:'application/javascript',
    body:`window.turnstile={render(el,opts){
     el.innerHTML='<input type="hidden" name="cf-turnstile-response" value="simulated">'
+    el.dataset.size=opts.size
     opts.callback('simulated')
     return 'test'
    },remove(){}}`
@@ -25,6 +26,12 @@ try{
  await page.route('**/api/contacto',route=>route.fulfill({status:204}))
  for(const form of await page.locator('form').all()){
   if(process.env.MOCK_TURNSTILE)await form.getByText('Verificación completada',{exact:false}).waitFor({timeout:5000})
+  if(process.env.MOCK_TURNSTILE){
+   const host=form.locator('.security>div')
+   const field=await form.locator('[name=affiliation]').boundingBox()
+   assert.equal((await host.boundingBox()).width,field.width)
+   assert.equal(await host.getAttribute('data-size'),field.width>=300?'flexible':'compact')
+  }
   await form.locator('[name=affiliation]').selectOption('Fonasa')
   await form.locator('[name=age]').fill('29')
   await form.locator('[name=dependents]').selectOption('2 cargas')

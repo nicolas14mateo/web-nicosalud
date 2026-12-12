@@ -9,4 +9,5 @@ aside form .button{width:100%;justify-content:center;padding:15px 8px;border-rad
 aside form{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:390px){fieldset select{font-size:14px}.pair{grid-template-columns:0.8fr 1.4fr}}
-.security{display:grid;justify-items:center;gap:6px;font-size:14px;text-align:center;color:#155d56}
+.security{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:14px;text-align:center;color:#155d56}
+.security>div{width:100%;min-width:0;display:flex;justify-content:center}
