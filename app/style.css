@@ -37,8 +37,7 @@ footer{padding:38px 0 78px;border-top:1px solid #dae6e5;font-size:15px}footer a{
 @keyframes travel{to{transform:translateX(-50%)}}
 .track .logos{flex-wrap:nowrap;gap:0;min-width:1160px;justify-content:space-around}
 .track .logos>*{width:142px;margin:0 26px;flex:none}
-.pause{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:#435d6a;font-size:14px}
-#isapres:has(.pause input:checked) .track,.carousel:hover .track{animation-play-state:paused}
+.carousel:hover .track{animation-play-state:paused}
 @media(max-width:760px){
  .hero article{display:contents}.hero{gap:12px}.hero h1,.hero p{margin:0}
  .hero article img{order:2;height:auto}.hero aside{margin-top:8px}
@@ -46,7 +45,7 @@ footer{padding:38px 0 78px;border-top:1px solid #dae6e5;font-size:15px}footer a{
 @media(prefers-reduced-motion:reduce){
  .track{animation:none;width:auto}.track .logos{min-width:0;flex-wrap:wrap;width:100%}
  .track .logos>*{width:118px;margin:0 8px}
- .track .logos[aria-hidden=true],.pause{display:none}
+ .track .logos[aria-hidden=true]{display:none}
 }
 .advisor{justify-content:center;gap:8%}.advisor img{width:min(40%,380px);height:auto}.advisor article{max-width:540px}
 @media(max-width:760px){.advisor{gap:24px}.advisor img{width:min(90%,330px);margin:auto}}

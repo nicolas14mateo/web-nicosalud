@@ -10,3 +10,4 @@ Marcas identificativas de sus titulares. La publicación de los archivos en fuen
 - consulta.jpg https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=85
 - colmena.png https://www.superdesalud.gob.cl/app/uploads/2024/12/logo-colmena.png
 - esencial.png https://www.superdesalud.gob.cl/app/uploads/2024/03/articles-17296_recurso_13-300x67.png
+- urgencias.jpg https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1000&q=85

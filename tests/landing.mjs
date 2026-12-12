@@ -20,6 +20,7 @@ try{
   await form.getByText('Editar perfil').click()
   assert.equal(await form.locator('[name=age]').inputValue(),'29')
   await form.getByText('Continuar mi cotización').click()
+  await form.locator('[name=person]:focus').waitFor()
   await form.locator('[name=person]').fill('Prueba')
   await form.locator('[name=mobile]').fill('912345678')
   await form.locator('[name=agreed]').check()
@@ -35,7 +36,9 @@ try{
  const x=(await track.boundingBox()).x
  await page.waitForTimeout(250)
  assert((await track.boundingBox()).x<x)
- await page.check('.pause input')
+ assert.equal(await page.getByText('Pausar carrusel').count(),0)
+ assert.equal(await page.locator('.urgency img').getAttribute('src'),'/urgencias.jpg')
+ await page.locator('.carousel').hover()
  assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
  assert.equal(await page.locator('footer a[href="https://renediaz.cl/"]').innerText(),'Desarrollada por Rene Diaz')
  await page.locator('summary').first().click()

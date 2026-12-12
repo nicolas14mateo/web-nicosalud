@@ -33,7 +33,7 @@ export default async function Page(){
  <main>
  <section className="hero split"><article><small>ASESORÍA DE ISAPRES EN CHILE</small><h1>{c.title}</h1><p>{c.description}</p>
  <Image src="/familia.jpg" alt="Familia al aire libre" width={1100} height={733} priority unoptimized/></article><aside id="asesoria"><h2>Solicita asesoría</h2><p>Deja tus datos para que Nicolás te contacte.</p><Contact cta={c.cta}/></aside></section>
- <section id="isapres"><h2>Te ayudo con tu Isapre</h2><div className="carousel"><div className="track">{[0,1].map(n=><div key={n} className="logos" aria-hidden={n===1}>{c.brands.split(',').map(x=>x.trim()).filter(Boolean).map((name,i)=>Object.hasOwn(logos,name)?<img key={i} alt={'Isapre '+name} src={'/'+logos[name]}/>:<span key={i}>{name}</span>)}</div>)}</div></div><label className="pause"><input type="checkbox"/> Pausar carrusel</label>
+ <section id="isapres"><h2>Te ayudo con tu Isapre</h2><div className="carousel"><div className="track">{[0,1].map(n=><div key={n} className="logos" aria-hidden={n===1}>{c.brands.split(',').map(x=>x.trim()).filter(Boolean).map((name,i)=>Object.hasOwn(logos,name)?<img key={i} alt={'Isapre '+name} src={'/'+logos[name]}/>:<span key={i}>{name}</span>)}</div>)}</div></div>
  <p>Marcas de referencia del <a target="_blank" rel="noopener noreferrer" href="https://www.superdesalud.gob.cl/registro/isapres/">registro de la Superintendencia de Salud</a>. Su presencia no implica representación comercial.</p></section>
  <section className="split review">
  <article><small>REVISA TU COBERTURA</small><h2>¿Tu plan se ajusta a tu vida de hoy?</h2>
@@ -41,7 +41,7 @@ export default async function Page(){
  <a className="button" href="#cotizar">Revisar mi plan →</a></article>
  <ul><li>Tu plan subió de precio.</li><li>Prefieres una clínica más cerca de casa.</li><li>Necesitas cobertura para tu familia.</li><li>Estás en Fonasa y quieres comparar.</li></ul></section>
  <section id="comparar"><small>GUÍA DE COMPARACIÓN</small><h2>{c.benefits}</h2><div className="cards">{benefits.map(([Icon,title,body])=><article key={title}><Icon/><h3>{title}</h3><p>{body}</p></article>)}</div><a className="compare" href="#cotizar">Comparar opciones con Nicolás →</a></section>
- <section className="split urgency"><Image src="/consulta.jpg" width={900} height={600} alt="Consulta de salud" unoptimized/>
+ <section className="split urgency"><Image src="/urgencias.jpg" width={1000} height={681} alt="Recepción de un centro hospitalario" unoptimized/>
  <article><small>URGENCIAS Y COPAGOS</small><h2>¿Cuánto te costaría ir a urgencias?</h2>
  <p>Si tu plan incluye urgencia integral, revisemos en qué clínicas aplica el copago fijo, qué exámenes cubre y si hay diferencias entre adultos y niños.</p>
  <a className="button" href="#cotizar">Comparar mi cobertura →</a></article></section>
