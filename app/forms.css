@@ -1,1 +1,11 @@
 form{display:grid;gap:14px}input:not([type=checkbox],[type=hidden]),select,textarea{display:block;width:100%;font:inherit;color:inherit;border:1px solid #799798;border-radius:10px;padding:10px;margin-top:5px}button{cursor:pointer;font:inherit;border:none;color:white;background:#00695e;padding:12px;border-radius:12px}form a{display:inline;font-size:inherit;text-decoration:underline}form label{font-size:16px}.panel{max-width:720px;margin:48px auto}.panel form{border:1px solid #bedbd7;border-radius:20px;padding:18px;margin-bottom:18px}section article a{margin-bottom:12px}aside{width:min(440px,46%)}@media(max-width:800px){aside{width:100%}}
+aside,fieldset,form,label,.pair>*{min-width:0}
+fieldset{border:0;padding:0;margin:0}
+fieldset:not([hidden]),.pair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pair{grid-template-columns:1fr 1.3fr;gap:10px}
+fieldset select{width:100%;font-size:16px;padding:10px 5px}
+fieldset .button{width:100%;justify-content:center;padding:15px 8px;border-radius:12px}
+.progress,.back{color:#00695e}.back{background:transparent}.hint{text-align:center;font-size:14px;color:#435d6a}
+aside form{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){fieldset select{font-size:14px}.pair{grid-template-columns:0.8fr 1.4fr}}

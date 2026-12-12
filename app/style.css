@@ -50,3 +50,9 @@ footer{padding:38px 0 78px;border-top:1px solid #dae6e5;font-size:15px}footer a{
 }
 .advisor{justify-content:center;gap:8%}.advisor img{width:min(40%,380px);height:auto}.advisor article{max-width:540px}
 @media(max-width:760px){.advisor{gap:24px}.advisor img{width:min(90%,330px);margin:auto}}
+.review{background:#113551;color:white}.review small,.review li::marker{color:#a4efce}.review p{color:#e2f1f5}
+.review .button{background:#a4efce;color:#113551}.review ul{flex:0.8;line-height:1.5}
+.review li{padding:10px}.review li::marker{content:'✓ '}
+.compare{color:#00695e;margin-top:24px;width:fit-content}
+.urgency{background:#f2f8f8}.urgency img{height:auto}
+#cotizar,#asesoria{scroll-margin-top:12px}

@@ -52,5 +52,6 @@ export default async function Admin({searchParams}:{searchParams:Promise<{error?
  {history&&<><h2>Portada</h2><form action={save}>{keys.map(k=><label key={k}>{labels[k]}<textarea required name={k} defaultValue={c[k]}/></label>)}<button>Publicar</button></form>
  <details><summary>Historial</summary>{history.data?.map(row=><form action={save} key={row.id}>{keys.map(k=><input key={k} type="hidden" name={k} value={row.content[k]}/>)}<button>Restaurar versión {row.id} · {row.created_at}</button></form>)}</details></>}
  {leads&&<><h2>Solicitudes ({leads.count})</h2>{leads.error?'No se pudo cargar la lista':leads.data?.map(row=><form key={row.id} action={update}><strong>{row.name}</strong>{new Date(row.created_at).toLocaleString('es-CL',{timeZone:'America/Santiago'})} · {row.phone} · {row.email}
+ {row.affiliation&&<div>{row.affiliation} · {row.age} años · Cargas: {row.dependents}<br/>Renta imponible mensual aproximada: {row.income}</div>}
  <input type="hidden" name="id" value={row.id}/><label>Estado<select name="status" defaultValue={row.status}>{['Nueva','Contactada','Cotizada','Cerrada'].map(v=><option key={v}>{v}</option>)}</select></label><label>Notas comerciales sin datos de salud<textarea name="notes" maxLength={2000} defaultValue={row.notes}/></label><button>Guardar</button></form>)}</>}</main>
 }

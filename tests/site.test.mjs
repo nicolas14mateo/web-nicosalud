@@ -14,9 +14,9 @@ test('panel privado',async()=>{
  assert.match(html,/Ingresar/)
  assert.doesNotMatch(html,/Notas comerciales/)
 })
-for(const [label,changes] of [['sin consentimiento',{agreed:''}],['teléfono inválido',{mobile:'1'}],['trampa antispam',{website:'spam'}]]){
+for(const [label,changes] of [['edad inválida',{age:'17'}],['renta inválida',{income:'x'}],['sin consentimiento',{agreed:''}],['teléfono inválido',{mobile:'1'}],['trampa antispam',{website:'spam'}]]){
  test(label,async()=>{
- const response=await fetch(origin+'/api/contacto',{method:'POST',headers:{origin},body:new URLSearchParams({person:'Prueba',mobile:'56900000000',mail:'',website:'',agreed:'on',...changes})})
+ const response=await fetch(origin+'/api/contacto',{method:'POST',headers:{origin},body:new URLSearchParams({age:'29',affiliation:'Fonasa',dependents:'Sin cargas',income:'$2.500.000 o más',person:'Prueba',mobile:'56900000000',mail:'',website:'',agreed:'on',...changes})})
  assert.equal(response.status,422)
  })
 }
