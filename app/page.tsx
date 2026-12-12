@@ -32,9 +32,9 @@ export default async function Page(){
  <header><a target="_blank" rel="noopener noreferrer" href="/" className="brand"><HeartPulse/>Nico Salud</a><nav><a href="#isapres">Isapres</a><a href="#comparar">Qué comparar</a><a href="#proceso">Cómo funciona</a><a href="#preguntas">Preguntas</a></nav><a className="button" href="#asesoria">Cotizar <ArrowUpRight/></a></header><div className="mobileNav"><a href="#isapres">Isapres</a><a href="#comparar">Comparar</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
  <main>
  <section className="hero split"><article><small>ASESORÍA DE ISAPRES EN CHILE</small><h1>{c.title}</h1><p>{c.description}</p>
- <Image src="/familia.jpg" alt="Familia al aire libre" width={1100} height={733} priority unoptimized/></article><aside id="asesoria"><h2>Solicita asesoría</h2><p>Deja tus datos para que Nicolás te contacte.</p><Contact cta={c.cta}/></aside></section>
+ <Image src="/familia.jpg" alt="Familia al aire libre" width={1100} height={733} priority unoptimized/></article><aside id="asesoria"><h2>Solicita asesoría</h2><p>Deja tus datos para que Nicolás te contacte.</p><Contact siteKey={process.env.TURNSTILE_SITE_KEY} cta={c.cta}/></aside></section>
  <section id="isapres"><h2>Te ayudo con tu Isapre</h2><div className="carousel"><div className="track">{[0,1].map(n=><div key={n} className="logos" aria-hidden={n===1}>{c.brands.split(',').map(x=>x.trim()).filter(Boolean).map((name,i)=>Object.hasOwn(logos,name)?<img key={i} alt={'Isapre '+name} src={'/'+logos[name]}/>:<span key={i}>{name}</span>)}</div>)}</div></div>
- <p>Marcas de referencia del <a target="_blank" rel="noopener noreferrer" href="https://www.superdesalud.gob.cl/registro/isapres/">registro de la Superintendencia de Salud</a>. Su presencia no implica representación comercial.</p></section>
+</section>
  <section className="split review">
  <article><small>REVISA TU COBERTURA</small><h2>¿Tu plan se ajusta a tu vida de hoy?</h2>
  <p>Si cambiaste de trabajo o sumaste una carga, revisemos cómo afecta eso al costo mensual y a tus opciones de atención.</p>
@@ -49,8 +49,8 @@ export default async function Page(){
  <section className="split advisor"><Image src="/Nico.png" alt="Nicolás Andres Delgado Martinez, asesor de Isapres" width={1167} height={1348} unoptimized/><article><small>ATENCIÓN PERSONALIZADA</small><h2>{c.about}</h2><p>{c.bio}</p><strong>Nicolás Andres Delgado Martinez</strong><a href={wa}><MessageCircle/>Conversar por WhatsApp</a></article></section>
  <section id="preguntas"><h2>{c.faq}</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  <section className="split closing" id="cotizar"><article><small>COTIZA TU PLAN DE ISAPRE</small><h2>{c.final}</h2><p>Completa el formulario o elige un motivo para comenzar por WhatsApp.</p>{['Cotizar mi primer plan','Revisar mi plan actual','Cambiar de Isapre'].map(t=><a key={t} href={wa+'?text='+encodeURIComponent('Hola Nicolás, me interesa lo siguiente: '+t+'.')}>{t}<ArrowUpRight/></a>)}</article>
- <aside><h2>Solicita contacto</h2><Contact cta={c.cta}/></aside></section>
+ <aside><h2>Solicita contacto</h2><Contact siteKey={process.env.TURNSTILE_SITE_KEY} cta={c.cta}/></aside></section>
  </main>
- <footer><strong>Nico Salud · Nicolás Andres Delgado Martinez</strong><a href={'mailto:'+c.email}>{c.email}</a> · <a href={wa}>WhatsApp +{c.phone}</a><p><a target="_blank" rel="noopener noreferrer" href="/terminos">Términos y condiciones</a> · <a target="_blank" rel="noopener noreferrer" href="/privacidad">Privacidad</a> · <a target="_blank" rel="noopener noreferrer" href="/cookies">Cookies</a></p>© {new Date().getFullYear()} Nico Salud. Todos los derechos reservados. <a target="_blank" rel="noopener noreferrer" href="https://renediaz.cl/">Desarrollada por Rene Diaz</a></footer>
+ <footer><strong>Nico Salud · Nicolás Andres Delgado Martinez</strong><a href={'mailto:'+c.email}>{c.email}</a> · <a href={wa}>WhatsApp +{c.phone}</a><p><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p>© {new Date().getFullYear()} Nico Salud. Todos los derechos reservados. <a target="_blank" rel="noopener noreferrer" href="https://renediaz.cl/">Desarrollada por Rene Diaz</a></footer>
  <a className="floating" href={wa} aria-label="Abrir WhatsApp"><MessageCircle/></a></>
 }

@@ -5,7 +5,19 @@ try{
  for(const width of [375,810,1440]){
  const page=await browser.newPage({viewport:{width,height:860}})
  const base=process.env.BASE_URL||'http://localhost:3200'
+ if(process.env.MOCK_TURNSTILE){
+  await page.route('https://challenges.cloudflare.com/**',route=>route.fulfill({
+   contentType:'application/javascript',
+   body:`window.turnstile={render(el,opts){
+    el.innerHTML='<input type="hidden" name="cf-turnstile-response" value="simulated">'
+    opts.callback('simulated')
+    return 'test'
+   },remove(){}}`
+  }))
+ }
  await page.goto(base)
+ assert.equal(await page.locator('footer a[target="_blank"][href^="/"]').count(),0)
+ assert.equal(await page.getByText(/Marcas de referencia/).count(),0)
  await page.waitForLoadState('networkidle')
 
  await page.locator('.advisor img').scrollIntoViewIfNeeded()
@@ -25,13 +37,14 @@ try{
   await form.locator('[name=mobile]').fill('912345678')
   await form.locator('[name=agreed]').check()
   assert.deepEqual(await form.locator(':invalid').evaluateAll(nodes=>nodes.map(n=>n.name)),[])
+  if(process.env.MOCK_TURNSTILE)await form.locator('[name="cf-turnstile-response"]').waitFor({state:'attached'})
   await form.locator('button.button:visible').click()
   await form.getByText(/Recibimos tu solicitud/).waitFor({timeout:6000}).catch(async err=>{console.log(await form.innerText(),await page.url());throw err})
  }
  assert(await page.locator('.advisor img').evaluate(i=>i.naturalWidth===1167&&i.naturalHeight===1348&&Math.abs(i.width/i.height-1167/1348)<0.01))
  console.log(width,await page.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images,i=>i.naturalWidth)]))
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images.length===17 && Array.from(document.images).every(i=>i.naturalWidth)))
- assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.protocol==='mailto:'||a.hash||a.hostname==='wa.me'?!a.target:a.target==='_blank'&&a.relList.contains('noopener'))))
+ assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.protocol==='mailto:'||a.hash||a.closest('footer')&&a.pathname.startsWith('/')&&a.hostname===location.hostname||a.hostname==='wa.me'?!a.target:a.target==='_blank'&&a.relList.contains('noopener'))))
  const track=page.locator('.track')
  const x=(await track.boundingBox()).x
  await page.waitForTimeout(250)
