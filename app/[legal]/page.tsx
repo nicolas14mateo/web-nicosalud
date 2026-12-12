@@ -26,8 +26,8 @@ async function getPage({params}:Props){
 export async function generateMetadata(props:Props){return {title:(await getPage(props)).title+' | Nico Salud'}}
 export default async function Legal(props:Props){
  const page=await getPage(props),c=await home()
- return <main className="legal"><a href="/">← Nico Salud</a><h1>{page.title}</h1><small>Actualización · 12 de diciembre de 2026</small>
+ return <main className="legal"><a target="_blank" rel="noopener noreferrer" href="/">← Nico Salud</a><h1>{page.title}</h1><small>Actualización · 12 de diciembre de 2026</small>
  {page.items.map(([title,body])=><article key={title}><h2>{title}</h2><p>{body}</p></article>)}
- <h2>Contacto</h2><a href={'mailto:'+c.email}>{c.email}</a>
- <p><a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p></main>
+ <h2>Contacto</h2><a target="_blank" rel="noopener noreferrer" href={'mailto:'+c.email}>{c.email}</a>
+ <p><a target="_blank" rel="noopener noreferrer" href="/terminos">Términos</a> · <a target="_blank" rel="noopener noreferrer" href="/privacidad">Privacidad</a> · <a target="_blank" rel="noopener noreferrer" href="/cookies">Cookies</a></p></main>
 }

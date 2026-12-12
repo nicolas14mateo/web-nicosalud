@@ -7,10 +7,28 @@ try{
  const base=process.env.BASE_URL||'http://localhost:3200'
  await page.goto(base)
  await page.waitForLoadState('networkidle')
- await page.fill('[name=mobile]','+56 9 1234 5678')
- assert(await page.locator('[name=mobile]').evaluate(el=>el.checkValidity()))
+ await page.fill('.hero [name=mobile]','+56 9 1234 5678')
+ assert(await page.locator('.hero [name=mobile]').evaluate(el=>el.checkValidity()))
+ await page.locator('.advisor img').scrollIntoViewIfNeeded()
+ await page.evaluate(()=>Promise.all(Array.from(document.images,i=>i.decode())))
+ await page.route('**/api/contacto',route=>route.fulfill({status:204}))
+ for(const form of await page.locator('form').all()){
+  await form.locator('[name=person]').fill('Prueba')
+  await form.locator('[name=mobile]').fill('912345678')
+  await form.locator('[name=agreed]').check()
+  await form.locator('button').click()
+  await form.getByText(/Recibimos tu solicitud/).waitFor({timeout:3000})
+ }
  console.log(width,await page.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images,i=>i.naturalWidth)]))
- assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images.length===9 && Array.from(document.images).every(i=>i.naturalWidth)))
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images.length===16 && Array.from(document.images).every(i=>i.naturalWidth)))
+ assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.target==='_blank'&&a.relList.contains('noopener'))))
+ const track=page.locator('.track')
+ const x=(await track.boundingBox()).x
+ await page.waitForTimeout(250)
+ assert((await track.boundingBox()).x<x)
+ await page.check('.pause input')
+ assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
+ assert.equal(await page.locator('footer a[href="https://renediaz.cl/"]').innerText(),'Desarrollada por Rene Diaz')
  await page.locator('summary').first().click()
  assert(await page.locator('details p').first().isVisible())
  for(const slug of ['terminos','privacidad','cookies']){
