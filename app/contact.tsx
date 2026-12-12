@@ -48,7 +48,7 @@ function Challenge({siteKey}:{siteKey:string}){
   return ()=>{active=false;cleanup?.()}
  },[siteKey,size])
  return <>
-  <div className="security"><span aria-live="polite">Cloudflare Turnstile · {state}</span><div ref={host}/></div>
+  <div className="security">{state!=='Verificación pendiente'&&<span aria-live="polite">Cloudflare Turnstile · {state}</span>}<div ref={host}/></div>
   {state==="Error"&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}
  </>
 }
