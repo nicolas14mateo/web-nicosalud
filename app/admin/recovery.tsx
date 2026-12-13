@@ -13,7 +13,7 @@ export function Recovery() {
   }, [])
   return (
     <details open={!!token || !!message}>
-      <summary>Activar cuenta o recuperar contraseña</summary>
+      <summary>¿Olvidaste la contraseña?</summary>
       <form
         onSubmit={async (e) => {
           e.preventDefault()
