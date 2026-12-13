@@ -95,7 +95,7 @@ export default function Contact({cta,siteKey}:{cta:string,siteKey?:string}){
  <label>Nombre <span aria-hidden="true" className="requiredMark">*</span><input name="person" autoComplete="name" minLength={2} maxLength={80} required/></label>
  <label>WhatsApp <span aria-hidden="true" className="requiredMark">*</span><input name="mobile" type="tel" autoComplete="tel" placeholder="+56 9 1234 5678" pattern="([+]?56 *)?9( *[0-9]){8}" required/></label>
  <label>Correo <span aria-hidden="true" className="requiredMark">*</span><input name="mail" type="email" autoComplete="email" maxLength={150} required/></label>
- <label><input type="checkbox" name="agreed" required/> Autorizo a Nicolás a usar mi perfil, rango de renta y datos de contacto para orientarme y contactarme sobre esta cotización. <a target="_blank" rel="noopener" href="/privacidad">Privacidad</a></label>
+ <label><input type="checkbox" name="agreed" required/> Autorizo a Nicolás a usar mi perfil, rango de renta y datos de contacto para orientarme y contactarme sobre esta cotización. <a href="/privacidad">Privacidad</a></label>
  </fieldset>
  {siteKey&&<Challenge key={attempt} siteKey={siteKey}/>}
  {!second?<><button className="button">Continuar mi cotización →</button>

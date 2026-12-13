@@ -57,7 +57,7 @@ try{
  assert(await page.locator('.advisor img').evaluate(i=>i.naturalWidth===1167&&i.naturalHeight===1348&&Math.abs(i.width/i.height-1167/1348)<0.01))
  console.log(width,await page.evaluate(()=>[document.documentElement.scrollWidth,Array.from(document.images,i=>i.naturalWidth)]))
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images.length===17 && Array.from(document.images).every(i=>i.naturalWidth)))
- assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.matches('header .brand')||a.protocol==='mailto:'||a.hash||a.closest('footer')&&a.pathname.startsWith('/')&&a.hostname===location.hostname||a.hostname==='wa.me'?!a.target:a.target==='_blank'&&a.relList.contains('noopener'))))
+ assert(await page.evaluate(()=>Array.from(document.links).every(a=>a.matches('header .brand, form a[href="/privacidad"]')||a.protocol==='mailto:'||a.hash||a.closest('footer')&&a.pathname.startsWith('/')&&a.hostname===location.hostname||a.hostname==='wa.me'?!a.target:a.target==='_blank'&&a.relList.contains('noopener'))))
  const track=page.locator('.track')
  const x=(await track.boundingBox()).x
  await page.waitForTimeout(250)
