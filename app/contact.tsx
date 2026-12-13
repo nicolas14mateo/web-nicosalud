@@ -92,10 +92,9 @@ export default function Contact({cta,siteKey}:{cta:string,siteKey?:string}){
  <select name="income" required><option value="">Selecciona tu rango de renta</option>{income.map(v=><option key={v}>{v}</option>)}</select></label>
  </fieldset>
  <fieldset disabled={!second} hidden={!second}>
- <label>Nombre<input name="person" autoComplete="name" minLength={2} maxLength={80} required/></label>
- <label>WhatsApp<input name="mobile" type="tel" autoComplete="tel" placeholder="+56 9 1234 5678" pattern="([+]?56 *)?9( *[0-9]){8}" required/></label>
- <label>Correo opcional<input name="mail" type="email" autoComplete="email" maxLength={150}/></label>
- <input name="website" hidden autoComplete="off"/>
+ <label>Nombre <span aria-hidden="true" className="requiredMark">*</span><input name="person" autoComplete="name" minLength={2} maxLength={80} required/></label>
+ <label>WhatsApp <span aria-hidden="true" className="requiredMark">*</span><input name="mobile" type="tel" autoComplete="tel" placeholder="+56 9 1234 5678" pattern="([+]?56 *)?9( *[0-9]){8}" required/></label>
+ <label>Correo <span aria-hidden="true" className="requiredMark">*</span><input name="mail" type="email" autoComplete="email" maxLength={150} required/></label>
  <label><input type="checkbox" name="agreed" required/> Autorizo a Nicolás a usar mi perfil, rango de renta y datos de contacto para orientarme y contactarme sobre esta cotización. <a target="_blank" rel="noopener" href="/privacidad">Privacidad</a></label>
  </fieldset>
  {siteKey&&<Challenge key={attempt} siteKey={siteKey}/>}
