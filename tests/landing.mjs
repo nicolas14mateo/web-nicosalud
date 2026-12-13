@@ -25,8 +25,9 @@ try{
  await page.evaluate(()=>Promise.all(Array.from(document.images,i=>i.decode())))
  await page.route('**/api/contacto',route=>route.fulfill({status:204}))
  for(const form of await page.locator('form').all()){
-  if(process.env.MOCK_TURNSTILE)await form.getByText('Verificación completada',{exact:false}).waitFor({timeout:5000})
   if(process.env.MOCK_TURNSTILE){
+   await form.locator('[name="cf-turnstile-response"]').waitFor({state:'attached',timeout:5000})
+   assert.equal(await form.getByText(/Verificación (pendiente|completada)/).count(),0)
    const host=form.locator('.security>div')
    const field=await form.locator('[name=affiliation]').boundingBox()
    assert(Math.abs((await host.boundingBox()).width-field.width)<1)

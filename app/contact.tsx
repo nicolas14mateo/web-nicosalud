@@ -41,10 +41,10 @@ function Challenge({siteKey}:{siteKey:string}){
   let cleanup:()=>void
   loadTurnstile().then(api=>{
   if(!active||!host.current)return
-  setState("Verificación pendiente")
+  setState('')
   const id=api.render(host.current,{
    sitekey:siteKey,action:'cotizacion',appearance:'always',size,language:'es',
-   callback:()=>setState('Verificación completada'),'expired-callback':()=>setState('Renovando verificación…'),'error-callback':()=>setState('Error'),
+   callback:()=>setState(''),'expired-callback':()=>setState('Renovando verificación…'),'error-callback':()=>setState('Error'),
    'refresh-expired':'auto'
   })
   cleanup=()=>api.remove(id)
@@ -52,7 +52,7 @@ function Challenge({siteKey}:{siteKey:string}){
   return ()=>{active=false;cleanup?.()}
  },[siteKey,size])
  return <>
-  <div className="security">{state!=='Verificación pendiente'&&<span aria-live="polite">Cloudflare Turnstile · {state}</span>}<div ref={host}/></div>
+  <div className="security">{state&&<span aria-live="polite">Cloudflare Turnstile · {state}</span>}<div ref={host}/></div>
   {state==="Error"&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}
  </>
 }
