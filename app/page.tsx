@@ -40,7 +40,7 @@ export default async function Page(){
  const c=await home()
  const wa='https://wa.me/'+c.phone
  return <>
- <header><a target="_blank" rel="noopener noreferrer" href="/" className="brand"><HeartPulse/>Nico Salud</a><Navigation/><a className="button" href="#asesoria">Cotizar <ArrowUpRight/></a></header>
+ <header><a href="/" className="brand"><HeartPulse/>Nico Salud</a><Navigation/><a className="button" href="#asesoria">Cotizar <ArrowUpRight/></a></header>
  <main>
  <section className="hero split"><article><small>ASESORÍA DE ISAPRES EN CHILE</small><h1>{c.title}</h1><p>{c.description}</p>
  <Image src="/familia.jpg" alt="Familia al aire libre" width={1100} height={733} priority unoptimized/></article><aside id="asesoria"><h2>Solicita asesoría</h2><p>Deja tus datos para que Nicolás te contacte.</p><Contact siteKey={process.env.TURNSTILE_SITE_KEY} cta={c.cta}/></aside></section>
