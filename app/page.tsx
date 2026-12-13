@@ -2,6 +2,7 @@ import Image from 'next/image'
 import {ArrowUpRight, HeartPulse, Wallet, Hospital, Users, ClipboardCheck, MapPin, MessagesSquare, MessageCircle} from 'lucide-react'
 import {home} from './data'
 import Contact from './contact'
+import Navigation from './navigation'
 
 export const dynamic='force-dynamic'
 export async function generateMetadata():Promise<import('next').Metadata>{
@@ -39,7 +40,7 @@ export default async function Page(){
  const c=await home()
  const wa='https://wa.me/'+c.phone
  return <>
- <header><a target="_blank" rel="noopener noreferrer" href="/" className="brand"><HeartPulse/>Nico Salud</a><nav><a href="#isapres">Isapres</a><a href="#comparar">Qué comparar</a><a href="#proceso">Cómo funciona</a><a href="#preguntas">Preguntas</a></nav><a className="button" href="#asesoria">Cotizar <ArrowUpRight/></a></header><div className="mobileNav"><a href="#isapres">Isapres</a><a href="#comparar">Comparar</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
+ <header><a target="_blank" rel="noopener noreferrer" href="/" className="brand"><HeartPulse/>Nico Salud</a><Navigation/><a className="button" href="#asesoria">Cotizar <ArrowUpRight/></a></header>
  <main>
  <section className="hero split"><article><small>ASESORÍA DE ISAPRES EN CHILE</small><h1>{c.title}</h1><p>{c.description}</p>
  <Image src="/familia.jpg" alt="Familia al aire libre" width={1100} height={733} priority unoptimized/></article><aside id="asesoria"><h2>Solicita asesoría</h2><p>Deja tus datos para que Nicolás te contacte.</p><Contact siteKey={process.env.TURNSTILE_SITE_KEY} cta={c.cta}/></aside></section>
