@@ -2,13 +2,13 @@ import {home} from '../data'
 import {notFound} from 'next/navigation'
 const pages={
  terminos:{title:'Términos y condiciones',items:[
- ['Objeto del sitio','Nico Salud ofrece orientación sobre planes de Isapre en Chile. Nicolás Andres Delgado Martinez atiende las solicitudes. La información es general y no constituye consejo médico ni una oferta contractual.'],
+ ['Objeto del sitio','Nico Salud ofrece orientación sobre planes de Isapre en Chile. Nicolás atiende las solicitudes. La información es general y no constituye consejo médico ni una oferta contractual.'],
  ['Cotización y contratación','Solicitar contacto no modifica tu afiliación ni formaliza un contrato. Antes de contratar, verifica con la Isapre los precios vigentes, aranceles, redes, exclusiones, requisitos y fechas. Los ejemplos no garantizan ahorro ni aceptación.'],
  ['Uso responsable','Entrega datos propios y correctos. No ingreses datos de terceros, información clínica ni documentos de identidad. No uses el formulario para urgencias ni envíos automatizados.'],
  ['Marcas y enlaces','Las marcas pertenecen a sus titulares y se presentan para identificar entidades. Los enlaces externos se rigen por sus propias condiciones.'],
  ['Derechos','Estas condiciones se rigen por la legislación chilena y respetan los derechos irrenunciables de los consumidores. Puedes solicitar aclaraciones o presentar reclamos por correo.']]},
  privacidad:{title:'Política de privacidad',items:[
- ['Responsable y finalidad','Nicolás Andres Delgado Martinez usa tu afiliación, edad, cantidad de cargas, rango de renta imponible mensual, nombre, teléfono y correo opcional para evaluar alternativas de planes y responder tu solicitud y dar seguimiento a la cotización con tu autorización. No necesitamos antecedentes médicos.'],
+ ['Responsable y finalidad','Nicolás Delgado (Nico Salud) usa tu afiliación, edad, cantidad de cargas, rango de renta imponible mensual, nombre, teléfono y correo opcional para evaluar alternativas de planes y responder tu solicitud y dar seguimiento a la cotización con tu autorización. No necesitamos antecedentes médicos.'],
  ['Información almacenada','Se registra también la fecha, constancia del consentimiento, estado de atención y notas comerciales. El consentimiento de contacto no autoriza campañas publicitarias.'],
  ['Proveedores','Cuando está activo, Cloudflare Turnstile procesa señales técnicas del navegador para prevenir envíos automatizados. Vercel aloja el sitio y Supabase proporciona almacenamiento y autenticación. Pueden procesar información fuera de Chile. Los proveedores pueden tratar datos técnicos como la dirección IP para operar y proteger el servicio. WhatsApp recibe información cuando decides usar su enlace.'],
  ['Conservación y derechos','Los datos deberían conservarse únicamente mientras sean necesarios para la consulta o para cumplir obligaciones legales. Puedes solicitar acceso, rectificación, eliminación, oposición o retiro de tu consentimiento escribiendo al correo de contacto. Podremos pedirte verificar tu identidad antes de responder.']]},
