@@ -20,7 +20,7 @@ function loadTurnstile(){
   document.head.appendChild(script)
  })
 }
-function Challenge({siteKey}:{siteKey:string}){
+export function Challenge({siteKey,action="cotizacion"}:{siteKey:string,action?:string}){
  const host=useRef<HTMLDivElement>(null)
  const [size,setSize]=useState<'compact'|'flexible'>()
  useEffect(()=>{
@@ -43,14 +43,14 @@ function Challenge({siteKey}:{siteKey:string}){
   if(!active||!host.current)return
   setState('')
   const id=api.render(host.current,{
-   sitekey:siteKey,action:'cotizacion',appearance:'always',size,language:'es',
+   sitekey:siteKey,action,appearance:'always',size,language:'es',
    callback:()=>setState(''),'expired-callback':()=>setState('Renovando verificación…'),'error-callback':()=>setState('Error'),
    'refresh-expired':'auto'
   })
   cleanup=()=>api.remove(id)
   }).catch(()=>{if(active)setState('Error')})
   return ()=>{active=false;cleanup?.()}
- },[siteKey,size])
+ },[siteKey,size,action])
  return <>
   <div className="security">{state&&<span aria-live="polite">Cloudflare Turnstile · {state}</span>}<div ref={host}/></div>
   {state==="Error"&&<span role="alert">No se pudo cargar la verificación. Recarga la página o usa WhatsApp.</span>}

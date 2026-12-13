@@ -1,0 +1,26 @@
+.access{
+ width:100%;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);
+ place-items:center;padding:32px clamp(12px,4vw,48px);
+ background:radial-gradient(ellipse at top right,#bdeee2,transparent 60%),linear-gradient(135deg,#f6fbfc,#e4f5f2)
+}
+.loginCard{
+ width:min(100%,460px);min-width:0;margin:0;padding:clamp(18px,5vw,40px);
+ background:white;border:1px solid #d5ebe6;border-radius:26px;box-shadow:0 20px 64px #10355017
+}
+.loginCard .brand,.loginTag{display:flex;align-items:center;gap:9px;width:fit-content}
+.loginCard .brand{font-size:25px;font-weight:750;text-decoration:none}
+.loginCard .brand svg,.loginTag,.loginCard summary{color:#007066}
+.loginTag{margin:30px 0 10px;text-transform:uppercase;font-size:12px;letter-spacing:.12em;font-weight:700}
+.loginCard h1{font-size:clamp(28px,7vw,38px);line-height:1.15;margin:0}
+.loginCard p{font-size:16px;margin:10px 0 24px}
+.loginCard form,.loginCard label{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.loginCard label{font-size:15px;gap:6px;font-weight:600}
+.loginCard input,.loginCard button{width:100%;min-width:0;border-radius:12px;padding:13px;font-size:16px}
+.loginCard input:focus-visible{outline:3px solid #8ae6d4;outline-offset:1px}
+.loginCard button{background:#113551;color:white;border:0;font-weight:700;cursor:pointer}
+.loginCard button:hover{background:#006e65}
+.loginCard details{margin-top:22px;border:0;border-top:1px solid #deebea;padding:18px 0 0}
+.loginCard summary{font-size:15px;cursor:pointer}
+.loginCard details form{margin-top:16px}
+.loginCard output:empty{display:none}
+.loginCard [role=alert]{color:#a22525}
