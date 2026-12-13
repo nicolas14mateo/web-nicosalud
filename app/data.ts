@@ -37,7 +37,14 @@ const imageSource = z
       (v.startsWith(base) &&
         /^[a-f0-9-]{36}\.webp$/.test(v.slice(base.length))),
   )
+const pixel = z
+  .string()
+  .trim()
+  .regex(/^(?:[1-9][0-9]{2,24})?$/)
+  .default('')
 export const schema = z.object({
+  meta: pixel,
+  linkedin: pixel,
   pictures: z
     .record(z.string(), z.object({ src: imageSource, alt: line }))
     .refine(
@@ -64,6 +71,8 @@ export const schema = z.object({
   faq: line.default(copy.faq),
 })
 export const defaults = {
+  meta: '',
+  linkedin: '',
   ...discovery,
   pictures: originals,
   ...copy,

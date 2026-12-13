@@ -63,3 +63,11 @@ footer{padding:38px 0 78px;border-top:1px solid #dae6e5;font-size:15px}footer a{
 .compare{color:#00695e;margin-top:24px;width:fit-content}
 .urgency{background:#f2f8f8}.urgency img{height:auto}
 #cotizar,#asesoria{scroll-margin-top:12px}
+footer .preferences{display:block;background:none;padding:8px 0;color:inherit;text-decoration:underline;margin:auto;font-size:15px}
+.privacyOptions{color:#103551;border:0;border-radius:22px;width:min(92%,480px);padding:clamp(20px,5vw,32px);text-align:left}
+.privacyOptions::backdrop{background:#0d294b80}
+.privacyOptions h2{font-size:25px;margin-top:0}
+.privacyOptions p{font-size:16px;color:#435d6a}
+.privacyOptions p a{display:inline;color:#00695e;text-decoration:underline}
+.privacyOptions div{display:flex;gap:12px}
+.privacyOptions button{flex:1;font-size:16px}

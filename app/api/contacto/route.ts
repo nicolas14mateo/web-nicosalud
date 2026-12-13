@@ -1,3 +1,4 @@
+import {notify} from './notify'
 import {affiliation,dependents,income} from '../../profile'
 import {db} from '../../data'
 import {z} from 'zod'
@@ -26,5 +27,6 @@ export async function POST(req:Request){
  }
  const {website,...profile}=result.data
  const {error}=await db().rpc('quote_request',{...profile,agreed:true})
+ if(!error)await notify(profile.mobile)
  return new Response(null,{status:error?503:204})
 }

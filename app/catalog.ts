@@ -49,5 +49,7 @@ export const discovery = {
     'Revisa con Nicolás cuánto pagarías al mes y al atenderte en tus clínicas favoritas. Cotiza opciones para ti y tu familia.',
 }
 export type Content = Record<keyof typeof labels, string> & {
+  meta: string
+  linkedin: string
   pictures: typeof originals
 }

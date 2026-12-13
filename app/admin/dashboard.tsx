@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react'
 import {
   HeartPulse,
   Images,
-  History,
+  Megaphone,
+  Settings,
+  RotateCcw,
   Search,
   Phone,
   Inbox,
@@ -40,7 +42,9 @@ type Props = {
   versions?: { id: string; date: string; content?: Content }[]
   logout: () => Promise<void>
   upload: (f: File) => Promise<string>
-  save: (c: Content, v: string) => Promise<string>
+  canReset: boolean
+  mailReady: boolean
+  save: (c: Content | null, v: string) => Promise<string>
   update: (f: FormData) => Promise<boolean>
 }
 const tabs = [
@@ -49,16 +53,18 @@ const tabs = [
   'Página principal',
   'Imágenes',
   'Google y redes',
-  'Historial',
+  'Marketing',
+  'Configuración',
 ]
-const icons = [Inbox, Phone, PanelsTopLeft, Images, Search, History]
+const icons = [Inbox, Phone, PanelsTopLeft, Images, Search, Megaphone, Settings]
 const hints = [
   'Busca entre las últimas 100 consultas y organiza el seguimiento.',
   'Elige dónde recibir consultas de tus visitantes.',
   'Edita los textos que se muestran en tu sitio.',
   'Selecciona una sección y elige su imagen en la biblioteca.',
   'Revisa cómo podría verse tu sitio en búsquedas y al compartirlo.',
-  'Recupera una publicación anterior y revísala antes de publicar.',
+  'Mide las visitas de tus campañas con permiso de cada visitante.',
+  'Revisa los avisos y recupera los valores iniciales del sitio.',
 ]
 const states = ['Nueva', 'Contactada', 'Cotizada', 'Cerrada']
 const date = (value: string) =>
@@ -102,6 +108,8 @@ export function Dashboard({
   leads,
   count,
   versions,
+  canReset,
+  mailReady,
   logout,
   upload,
   save,
@@ -181,10 +189,10 @@ export function Dashboard({
         />
       </label>
     ))
-  async function publish() {
+  async function publish(reset = false) {
     wait(true)
     try {
-      const error = await save(draft, versions?.[0]?.id ?? '')
+      const error = await save(reset ? null : draft, versions?.[0]?.id ?? '')
       if (error) tell(error)
       else {
         set(initial)
@@ -258,7 +266,7 @@ export function Dashboard({
             <button
               className="primary"
               disabled={!dirty || busy}
-              onClick={publish}
+              onClick={() => publish()}
             >
               <Check />
               {busy ? 'Procesando…' : 'Publicar cambios'}
@@ -504,37 +512,81 @@ export function Dashboard({
             </div>
           </>
         )}
+
         {tab === 5 && (
           <div className="tile">
-            <h2>Últimas publicaciones</h2>
-            {!versions?.length && (
-              <p>Todavía no hay publicaciones guardadas.</p>
-            )}
-            {versions?.map((v, i) => (
-              <div className="revision" key={v.id}>
-                {date(v.date)} · {v.content?.title}
-                {i === 0 ? (
-                  ' · Actual'
-                ) : (
-                  <button
-                    disabled={!v.content}
-                    onClick={() => {
-                      if (
-                        v.content &&
-                        (!dirty ||
-                          confirm('¿Reemplazar los cambios pendientes?'))
-                      ) {
-                        set(v.content)
-                        change(2)
-                      }
-                    }}
-                  >
-                    Recuperar
-                  </button>
-                )}
-              </div>
-            ))}
+            <h2>Píxeles de seguimiento</h2>
+            <p>
+              Escribe el número que aparece en tu cuenta publicitaria. Deja el
+              campo vacío para desactivar la medición de esa plataforma.
+            </p>
+            <label>
+              Identificador del píxel de Meta
+              <input
+                inputMode="numeric"
+                maxLength={25}
+                placeholder="Ej. 123456789012345"
+                value={draft.meta}
+                onChange={(e) => set({ ...draft, meta: e.target.value.trim() })}
+              />
+            </label>
+            <label>
+              Identificador de socio de LinkedIn
+              <input
+                inputMode="numeric"
+                maxLength={25}
+                placeholder="Ej. 1234567"
+                value={draft.linkedin}
+                onChange={(e) =>
+                  set({ ...draft, linkedin: e.target.value.trim() })
+                }
+              />
+            </label>
+            <p>
+              Solo se miden visitas a la portada después de aceptar. Los datos
+              de las solicitudes quedan fuera de la medición.
+            </p>
           </div>
+        )}
+        {tab === 6 && (
+          <>
+            <div className="tile">
+              <h2>Avisos de nuevas solicitudes</h2>
+              <p>
+                {mailReady
+                  ? 'El envío de avisos por correo está configurado.'
+                  : 'Falta completar la conexión de correo. Las solicitudes se siguen guardando en el panel.'}
+              </p>
+            </div>
+            {canReset && (
+              <div className="tile">
+                <h2>Restablecer el panel y la web</h2>
+                <p>
+                  Recupera los textos, imágenes, datos de contacto y opciones
+                  iniciales. Se desactivará la medición de campañas.
+                </p>
+                <p>
+                  Se conservarán las solicitudes, las cuentas y los archivos de
+                  la biblioteca.
+                </p>
+                <button
+                  className="resetSite"
+                  disabled={busy}
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        '¿Restablecer el panel y la web ahora? Se reemplazarán los cambios publicados y pendientes por los valores iniciales. La web se actualizará de inmediato.',
+                      )
+                    )
+                      void publish(true)
+                  }}
+                >
+                  <RotateCcw />
+                  Restablecer valores iniciales
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </main>

@@ -1,3 +1,4 @@
+import {Preferences} from './tracking'
 import {logos as originalLogos} from './catalog'
 import Image from 'next/image'
 import {ArrowUpRight, HeartPulse, Wallet, Hospital, Users, ClipboardCheck, MapPin, MessagesSquare, MessageCircle} from 'lucide-react'
@@ -60,6 +61,6 @@ export default async function Page(){
  <section className="split closing" id="cotizar"><article><small>COTIZA TU PLAN DE ISAPRE</small><h2>{c.final}</h2><p>Completa el formulario o elige un motivo para comenzar por WhatsApp.</p>{['Cotizar mi primer plan','Revisar mi plan actual','Cambiar de Isapre'].map(t=><a key={t} href={wa+'?text='+encodeURIComponent('Hola Nicolás, me interesa lo siguiente: '+t+'.')}>{t}<ArrowUpRight/></a>)}</article>
  <aside><h2>Solicita contacto</h2><Contact siteKey={process.env.TURNSTILE_SITE_KEY} cta={c.cta}/></aside></section>
  </main>
- <footer><strong>Nico Salud</strong><a href={'mailto:'+c.email}>{c.email}</a> · <a href={wa}>WhatsApp +{c.phone}</a><p><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p>© {new Date().getFullYear()} Nico Salud. Todos los derechos reservados. <a target="_blank" rel="noopener noreferrer" href="https://renediaz.cl/">Desarrollada por Rene Diaz</a></footer>
+ <footer><strong>Nico Salud</strong><a href={'mailto:'+c.email}>{c.email}</a> · <a href={wa}>WhatsApp +{c.phone}</a><p><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></p>© {new Date().getFullYear()} Nico Salud. Todos los derechos reservados. <a target="_blank" rel="noopener noreferrer" href="https://renediaz.cl/">Desarrollada por Rene Diaz</a>{(c.meta||c.linkedin)&&<Preferences meta={c.meta} linkedin={c.linkedin}/> }</footer>
  <a className="floating" href={wa} aria-label="Abrir WhatsApp"><MessageCircle/></a></>
 }

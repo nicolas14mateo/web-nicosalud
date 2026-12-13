@@ -80,7 +80,16 @@ async function save(content: unknown, version: string) {
   const s = await session()
   if (!s || s.role === 'sales')
     return 'Vuelve a iniciar sesión con permisos de edición.'
-  const parsed = schema.safeParse(content)
+  if (content === null && !['owner', 'admin'].includes(s.role))
+    return 'Necesitas permisos de administrador.'
+  const parsed = schema.safeParse(content === null ? defaults : content)
+  if (
+    !parsed.success &&
+    parsed.error.issues.some((i) =>
+      ['meta', 'linkedin'].includes(String(i.path[0])),
+    )
+  )
+    return 'En Marketing, usa solo identificadores numéricos válidos o deja los campos vacíos.'
   if (!parsed.success)
     return 'Revisa los campos, el correo y el número de WhatsApp.'
   const latest = await s.client
@@ -197,15 +206,13 @@ export default async function Admin({
           .from('editions')
           .select('id,created_at,content')
           .order('id', { ascending: false })
-          .limit(20),
+          .limit(1),
     s.role === 'sales'
       ? null
-      : s.client.storage
-          .from('site-images')
-          .list('', {
-            limit: 1000,
-            sortBy: { column: 'created_at', order: 'desc' },
-          }),
+      : s.client.storage.from('site-images').list('', {
+          limit: 1000,
+          sortBy: { column: 'created_at', order: 'desc' },
+        }),
   ])
   const versions = history?.data?.map((row) => ({
     id: String(row.id),
@@ -218,6 +225,12 @@ export default async function Admin({
       logout={logout}
       update={update}
       save={save}
+      canReset={['owner', 'admin'].includes(s.role)}
+      mailReady={Boolean(
+        process.env.RESEND_API_KEY &&
+        process.env.RESEND_FROM &&
+        process.env.RESEND_TO,
+      )}
       upload={upload}
       leads={leads?.data ?? undefined}
       count={leads?.count ?? 0}
