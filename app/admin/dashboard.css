@@ -1,0 +1,348 @@
+.desk {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  background: #f4f7fb;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.desk button,
+.desk a,
+.desk .pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #dce4ed;
+  background: white;
+  color: #183753;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.desk button:hover,
+.desk a:hover,
+.desk .pick:hover {
+  background: #effaf7;
+  text-decoration: none;
+}
+.desk button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.desk svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.desk .bar,
+.desk .deskTitle,
+.desk .filters,
+.desk .pending,
+.desk .revision {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.desk .bar {
+  grid-column: 1/-1;
+  padding: 14px 3%;
+  background: white;
+  border-bottom: 1px solid #dce4ed;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.desk .bar span,
+.desk time {
+  font-size: 13px;
+  color: #536b80;
+}
+.desk .brand {
+  font-size: 23px;
+  border: none;
+  padding: 0;
+}
+.desk .brand svg {
+  height: 30px;
+  width: 30px;
+}
+.desk .rail {
+  background: #102d47;
+  padding: 36px 14px;
+}
+.desk .rail small {
+  display: block;
+  color: #9dc2cf;
+  margin: 0 14px 20px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.desk .rail button {
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 5px;
+  padding: 14px;
+  background: none;
+  color: #d7e4ef;
+  border: none;
+}
+.desk .rail svg {
+  color: #83e1ca;
+}
+.desk .rail button:hover {
+  background: #1a405e;
+}
+.desk .rail button[aria-current] {
+  background: #c8f5e9;
+  color: #074b45;
+}
+.desk .rail button[aria-current] svg {
+  color: inherit;
+}
+.desk .workspace {
+  width: min(100%, 1150px);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 54px);
+}
+.desk h1 {
+  font-size: clamp(25px, 3vw, 33px);
+  margin: 0 0 9px;
+}
+.desk h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  margin: 0 0 20px;
+}
+.desk p {
+  margin: 6px 0 14px;
+}
+.desk .primary,
+.desk .pick {
+  background: #00756a;
+  color: white;
+  border: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.desk .primary:hover,
+.desk .pick:hover {
+  background: #00584e;
+}
+.desk .primary svg,
+.desk .pick svg {
+  color: white;
+}
+.desk .tile {
+  background: white;
+  border: 1px solid #dce4ed;
+  box-shadow: 0 4px 12px #183a5506;
+  padding: clamp(16px, 2.4vw, 30px);
+  border-radius: 17px;
+  margin-top: 18px;
+}
+.desk label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.desk textarea,
+.desk select,
+.desk input:not([type='hidden']) {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  border: 1px solid #cbd8e3;
+  padding: 11px 13px;
+  background: #f9fbfd;
+  border-radius: 9px;
+  resize: vertical;
+  min-width: 0;
+}
+.desk :focus-visible,
+.desk .pick:focus-within {
+  outline: 3px solid #62caba;
+  outline-offset: 2px;
+}
+.desk .filters select {
+  max-width: 205px;
+}
+.desk summary {
+  font-size: 16px;
+}
+.desk time {
+  display: block;
+  font-weight: 400;
+}
+.desk .pending,
+.desk output,
+.desk [role='alert'] {
+  display: flex;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #dff8f2;
+  margin: 12px 0;
+}
+.desk .pending {
+  background: #fff5de;
+}
+.desk [role='alert'] {
+  background: #ffe9e4;
+}
+.desk .duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.desk .feature,
+.desk .gallery img {
+  width: 100%;
+  height: 235px;
+  object-fit: contain;
+  background: #f3f7fb;
+  border-radius: 12px;
+}
+.desk .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+}
+.desk .gallery button {
+  flex-direction: column;
+  padding: 8px;
+}
+.desk .gallery img {
+  height: 100px;
+}
+.desk .gallery button[aria-pressed='true'] {
+  border: 2px solid teal;
+  background: #def8f1;
+}
+.desk .pick {
+  position: relative;
+  white-space: normal;
+}
+.desk .pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.desk .sample {
+  max-width: 570px;
+  padding: 16px;
+  border: 1px solid #dee5ec;
+  border-radius: 12px;
+  margin: 15px 0;
+  color: #486072;
+}
+.desk .sample h3 {
+  font-size: 20px;
+  color: #2045a0;
+  letter-spacing: 0;
+  margin: 8px 0;
+}
+.desk .sample img {
+  width: 100%;
+  aspect-ratio: 1200/630;
+  object-fit: cover;
+}
+.desk .revision {
+  padding: 12px 0;
+  border-top: 1px solid #dce4ed;
+}
+.desk .toggle {
+  display: none;
+}
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .toggle {
+    display: inline-flex;
+  }
+  .desk .rail,
+  .desk .bar span {
+    display: none;
+  }
+  .desk .rail.expanded {
+    display: block;
+    position: fixed;
+    inset: 70px 0 0 0;
+    z-index: 4;
+    overflow: auto;
+  }
+  .desk .bar {
+    gap: 5px;
+    height: 70px;
+  }
+  .desk .bar button,
+  .desk .bar a {
+    padding: 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .desk .bar .brand {
+    font-size: 18px;
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+  .desk .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .deskTitle,
+  .desk .filters,
+  .desk .revision {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .desk .filters select {
+    max-width: none;
+  }
+  .desk .bar a:not(.brand) svg,
+  .desk .bar form svg {
+    display: none;
+  }
+  .desk .workspace {
+    padding: 16px 12px;
+  }
+  .desk .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.desk dialog {
+  width: min(92%, 540px);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 22px;
+  border: none;
+  border-radius: 18px;
+  color: inherit;
+}
+.desk dialog::backdrop {
+  background: #071d34b8;
+}
+.desk canvas {
+  display: block;
+  max-height: 35svh;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  object-fit: contain;
+}
+.desk dialog input[type='range'] {
+  padding: 0;
+  accent-color: #007569;
+}
+.desk .duo button,
+.desk dialog button {
+  margin: 4px 6px 0 0;
+}
