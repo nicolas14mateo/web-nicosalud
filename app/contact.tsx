@@ -25,9 +25,13 @@ function Challenge({siteKey}:{siteKey:string}){
  const [size,setSize]=useState<'compact'|'flexible'>()
  useEffect(()=>{
   const observer=new ResizeObserver(([entry])=>{
-   setSize(entry.contentRect.width>=300?'flexible':'compact')
+   const width=entry.contentRect.width
+   if(!width||!host.current)return
+   // Turnstile flexible exige al menos 300 px internos.
+   host.current.style.zoom=width<300?String(width/300):''
+   setSize('flexible')
   })
-  if(host.current)observer.observe(host.current)
+  if(host.current?.parentElement)observer.observe(host.current.parentElement)
   return ()=>observer.disconnect()
  },[])
  const [state,setState]=useState('Cargando…')

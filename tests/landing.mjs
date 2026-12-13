@@ -29,8 +29,8 @@ try{
   if(process.env.MOCK_TURNSTILE){
    const host=form.locator('.security>div')
    const field=await form.locator('[name=affiliation]').boundingBox()
-   assert.equal((await host.boundingBox()).width,field.width)
-   assert.equal(await host.getAttribute('data-size'),field.width>=300?'flexible':'compact')
+   assert(Math.abs((await host.boundingBox()).width-field.width)<1)
+   assert.equal(await host.getAttribute('data-size'),'flexible')
   }
   await form.locator('[name=affiliation]').selectOption('Fonasa')
   await form.locator('[name=age]').fill('29')
